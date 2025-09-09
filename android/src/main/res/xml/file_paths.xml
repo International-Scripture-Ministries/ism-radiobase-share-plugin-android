@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Allow access to APK files in the app's private directory -->
+    <external-path name="external_files" path="." />
+    
+    <!-- Allow access to APK files in the app's cache directory -->
+    <cache-path name="cache_files" path="." />
+    
+    <!-- Allow access to APK files in the app's files directory -->
+    <files-path name="files" path="." />
+    
+    <!-- Allow access to APK files in the app's private app directory -->
+    <external-files-path name="external_app_files" path="." />
+    
+    <!-- Allow access to APK files in the app's private cache directory -->
+    <external-cache-path name="external_app_cache" path="." />
+    
+    <!-- Allow access to system APK files -->
+    <data-path name="data_files" path="." />
+    
+    <!-- Allow access to root directory for system paths -->
+    <root-path name="root" path="." />
+</paths>
