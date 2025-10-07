@@ -92,23 +92,6 @@ const checkCapabilities = async () => {
 };
 ```
 
-### Get Installed Apps
-
-```typescript
-const getApps = async () => {
-  try {
-    const result = await AppSharing.getInstalledApps();
-    
-    console.log(`Found ${result.count} installed apps`);
-    result.apps.forEach(app => {
-      console.log(`- ${app.appName} (${app.packageName}) - ${app.version}`);
-    });
-  } catch (error) {
-    console.error('Error getting installed apps:', error);
-  }
-};
-```
-
 ### Advanced Sharing with Custom Options
 
 ```typescript
@@ -160,34 +143,13 @@ Checks if the device can share apps and what methods are available.
 - `availableMethods` (string[]): List of available sharing methods
 - `reason` (string, optional): Reason why sharing is not available
 
-#### `getInstalledApps(): Promise<InstalledAppsResult>`
-
-Gets a list of installed apps on the device.
-
-**Returns:**
-- `apps` (AppInfo[]): Array of app information
-- `count` (number): Total number of apps
-
-### Types
-
-#### `AppInfo`
-```typescript
-interface AppInfo {
-  packageName: string;
-  appName: string;
-  version: string;
-  size: string;
-  installDate: string;
-}
-```
-
 ## Platform Differences
 
 ### Android
 - Full APK file sharing support
-- Access to installed app information
 - Multiple sharing methods (Bluetooth, WiFi Direct, file transfer)
 - FileProvider integration for secure file sharing
+- Export/import cache as zip files
 
 ### iOS
 - Limited to sharing app information and App Store links
@@ -203,6 +165,7 @@ interface AppInfo {
 - `INTERNET`: Network access for file transfer
 - `BLUETOOTH`: Bluetooth sharing
 - `ACCESS_WIFI_STATE`: WiFi Direct sharing
+- `REQUEST_INSTALL_PACKAGES`: For installing shared APKs
 
 ### iOS Permissions
 - No additional permissions required

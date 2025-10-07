@@ -472,9 +472,9 @@
       resolved="com.google.guava:listenablefuture:1.0"/>
   <library
       name=":@@:capacitor-app-sharing-plugin::release"
-      jars="/Users/kamranfaiz/capacitor-app-sharing-plugin/android/build/.transforms/83eaaa3e0c6ba520ae56c11c6cf17014/transformed/out/jars/classes.jar:/Users/kamranfaiz/capacitor-app-sharing-plugin/android/build/.transforms/83eaaa3e0c6ba520ae56c11c6cf17014/transformed/out/jars/libs/R.jar"
+      jars="/Users/kamranfaiz/Documents/work/iftikhar/capacitor-app-sharing-plugin/android/build/.transforms/357323445d6cf2c1e38efee0bcefe839/transformed/out/jars/classes.jar:/Users/kamranfaiz/Documents/work/iftikhar/capacitor-app-sharing-plugin/android/build/.transforms/357323445d6cf2c1e38efee0bcefe839/transformed/out/jars/libs/R.jar"
       resolved="android:capacitor-app-sharing-plugin:unspecified"
-      folder="/Users/kamranfaiz/capacitor-app-sharing-plugin/android/build/.transforms/83eaaa3e0c6ba520ae56c11c6cf17014/transformed/out"
+      folder="/Users/kamranfaiz/Documents/work/iftikhar/capacitor-app-sharing-plugin/android/build/.transforms/357323445d6cf2c1e38efee0bcefe839/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
