@@ -28,19 +28,7 @@ npx cap sync
 
 #### Android
 
-The plugin will automatically add the required permissions to your `AndroidManifest.xml`. Make sure to handle runtime permissions in your app:
-
-```typescript
-import { AppSharing } from 'capacitor-app-sharing-plugin';
-
-// Request permissions before using the plugin
-const requestPermissions = async () => {
-  // Request storage permissions for Android 6.0+
-  if (Capacitor.getPlatform() === 'android') {
-    // Handle permission requests here
-  }
-};
-```
+No additional setup required. The plugin uses internal storage and FileProvider - no permissions needed!
 
 #### iOS
 
@@ -160,12 +148,9 @@ Checks if the device can share apps and what methods are available.
 ## Permissions
 
 ### Android Permissions
-- `READ_EXTERNAL_STORAGE`: Read APK files
-- `WRITE_EXTERNAL_STORAGE`: Write to external storage
-- `INTERNET`: Network access for file transfer
-- `BLUETOOTH`: Bluetooth sharing
-- `ACCESS_WIFI_STATE`: WiFi Direct sharing
-- `REQUEST_INSTALL_PACKAGES`: For installing shared APKs
+- **No additional permissions required!**
+- The plugin uses internal storage (`cacheDir`/`filesDir`) and FileProvider
+- Android's share sheet automatically handles all sharing methods (Quick Share, Bluetooth, WiFi Direct, etc.) without requiring explicit permissions
 
 ### iOS Permissions
 - No additional permissions required
@@ -175,9 +160,9 @@ Checks if the device can share apps and what methods are available.
 
 ### Common Issues
 
-1. **Permission Denied**: Ensure all required permissions are granted
-2. **File Not Found**: Verify the package name exists and is accessible
-3. **Sharing Failed**: Check if the sharing method is supported on the device
+1. **File Not Found**: Verify the package name exists and is accessible
+2. **Sharing Failed**: Ensure the file exists at the specified path
+3. **FileProvider Error**: Make sure the FileProvider is configured correctly in your app's AndroidManifest.xml
 
 ### Debug Mode
 
