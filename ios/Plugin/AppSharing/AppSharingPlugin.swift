@@ -52,17 +52,6 @@ public class AppSharingPlugin: CAPPlugin {
         call.resolve(result)
     }
     
-    @objc func getInstalledApps(_ call: CAPPluginCall) {
-        // On iOS, we can't get a list of all installed apps due to privacy restrictions
-        // We can only get information about our own app
-        let result: [String: Any] = [
-            "apps": [],
-            "count": 0
-        ]
-        
-        call.resolve(result)
-    }
-    
     private func shareAppInfo(packageName: String, shareMethod: String) -> Bool {
         let appName = getAppName(for: packageName)
         let appStoreLink = getAppStoreLink(for: packageName)

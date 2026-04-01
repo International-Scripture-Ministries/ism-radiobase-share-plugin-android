@@ -1,7 +1,6 @@
 export interface AppSharingPlugin {
     shareApp(options: ShareAppOptions): Promise<ShareAppResult>;
     canShareApp(): Promise<CanShareAppResult>;
-    getInstalledApps(): Promise<InstalledAppsResult>;
 }
 export interface ShareAppOptions {
     appPackageName?: string;
@@ -20,17 +19,6 @@ export interface CanShareAppResult {
     canShare: boolean;
     availableMethods: string[];
     reason?: string;
-}
-export interface InstalledAppsResult {
-    apps: AppInfo[];
-    count: number;
-}
-export interface AppInfo {
-    packageName: string;
-    appName: string;
-    version: string;
-    size: string;
-    installDate: string;
 }
 declare const AppSharing: AppSharingPlugin;
 export * from './definitions';

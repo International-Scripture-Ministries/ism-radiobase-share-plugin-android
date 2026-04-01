@@ -1,6 +1,6 @@
 <lint-module
     format="1"
-    dir="/Users/kamranfaiz/capacitor-app-sharing-plugin/android"
+    dir="/Users/kamranfaiz/Documents/work/iftikhar/capacitor-app-sharing-plugin/android"
     name=":capacitor-app-sharing-plugin"
     type="LIBRARY"
     maven="android:capacitor-app-sharing-plugin:"

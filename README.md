@@ -28,19 +28,7 @@ npx cap sync
 
 #### Android
 
-The plugin will automatically add the required permissions to your `AndroidManifest.xml`. Make sure to handle runtime permissions in your app:
-
-```typescript
-import { AppSharing } from 'capacitor-app-sharing-plugin';
-
-// Request permissions before using the plugin
-const requestPermissions = async () => {
-  // Request storage permissions for Android 6.0+
-  if (Capacitor.getPlatform() === 'android') {
-    // Handle permission requests here
-  }
-};
-```
+No additional setup required. The plugin uses internal storage and FileProvider - no permissions needed!
 
 #### iOS
 
@@ -88,23 +76,6 @@ const checkCapabilities = async () => {
     }
   } catch (error) {
     console.error('Error checking capabilities:', error);
-  }
-};
-```
-
-### Get Installed Apps
-
-```typescript
-const getApps = async () => {
-  try {
-    const result = await AppSharing.getInstalledApps();
-    
-    console.log(`Found ${result.count} installed apps`);
-    result.apps.forEach(app => {
-      console.log(`- ${app.appName} (${app.packageName}) - ${app.version}`);
-    });
-  } catch (error) {
-    console.error('Error getting installed apps:', error);
   }
 };
 ```
@@ -160,34 +131,13 @@ Checks if the device can share apps and what methods are available.
 - `availableMethods` (string[]): List of available sharing methods
 - `reason` (string, optional): Reason why sharing is not available
 
-#### `getInstalledApps(): Promise<InstalledAppsResult>`
-
-Gets a list of installed apps on the device.
-
-**Returns:**
-- `apps` (AppInfo[]): Array of app information
-- `count` (number): Total number of apps
-
-### Types
-
-#### `AppInfo`
-```typescript
-interface AppInfo {
-  packageName: string;
-  appName: string;
-  version: string;
-  size: string;
-  installDate: string;
-}
-```
-
 ## Platform Differences
 
 ### Android
 - Full APK file sharing support
-- Access to installed app information
 - Multiple sharing methods (Bluetooth, WiFi Direct, file transfer)
 - FileProvider integration for secure file sharing
+- Export/import cache as zip files
 
 ### iOS
 - Limited to sharing app information and App Store links
@@ -198,11 +148,9 @@ interface AppInfo {
 ## Permissions
 
 ### Android Permissions
-- `READ_EXTERNAL_STORAGE`: Read APK files
-- `WRITE_EXTERNAL_STORAGE`: Write to external storage
-- `INTERNET`: Network access for file transfer
-- `BLUETOOTH`: Bluetooth sharing
-- `ACCESS_WIFI_STATE`: WiFi Direct sharing
+- **No additional permissions required!**
+- The plugin uses internal storage (`cacheDir`/`filesDir`) and FileProvider
+- Android's share sheet automatically handles all sharing methods (Quick Share, Bluetooth, WiFi Direct, etc.) without requiring explicit permissions
 
 ### iOS Permissions
 - No additional permissions required
@@ -212,9 +160,9 @@ interface AppInfo {
 
 ### Common Issues
 
-1. **Permission Denied**: Ensure all required permissions are granted
-2. **File Not Found**: Verify the package name exists and is accessible
-3. **Sharing Failed**: Check if the sharing method is supported on the device
+1. **File Not Found**: Verify the package name exists and is accessible
+2. **Sharing Failed**: Ensure the file exists at the specified path
+3. **FileProvider Error**: Make sure the FileProvider is configured correctly in your app's AndroidManifest.xml
 
 ### Debug Mode
 

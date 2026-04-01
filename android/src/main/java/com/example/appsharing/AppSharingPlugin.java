@@ -91,37 +91,6 @@ public class AppSharingPlugin extends Plugin {
         }
     }
 
-    @PluginMethod
-    public void getInstalledApps(PluginCall call) {
-        try {
-            PackageManager pm = getContext().getPackageManager();
-            List<PackageInfo> packages = pm.getInstalledPackages(0);
-            
-            List<JSObject> apps = new ArrayList<>();
-            for (PackageInfo packageInfo : packages) {
-                // Only include user-installed apps (not system apps)
-                if ((packageInfo.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) == 0) {
-                    JSObject app = new JSObject();
-                    app.put("packageName", packageInfo.packageName);
-                    app.put("appName", packageInfo.applicationInfo.loadLabel(pm).toString());
-                    app.put("version", packageInfo.versionName != null ? packageInfo.versionName : "Unknown");
-                    app.put("size", getAppSize(packageInfo));
-                    app.put("installDate", getInstallDate(packageInfo));
-                    apps.add(app);
-                }
-            }
-            
-            JSObject result = new JSObject();
-            result.put("apps", apps);
-            result.put("count", apps.size());
-            call.resolve(result);
-            
-        } catch (Exception e) {
-            Log.e(TAG, "Error getting installed apps", e);
-            call.reject("Error getting installed apps: " + e.getMessage());
-        }
-    }
-
     private String getApkPath(String packageName) {
         try {
             PackageManager pm = getContext().getPackageManager();
@@ -182,28 +151,6 @@ public class AppSharingPlugin extends Plugin {
         } catch (Exception e) {
             Log.e(TAG, "Error sharing APK file", e);
             return false;
-        }
-    }
-
-    private String getAppSize(PackageInfo packageInfo) {
-        try {
-            File apkFile = new File(packageInfo.applicationInfo.sourceDir);
-            long sizeInBytes = apkFile.length();
-            long sizeInMB = sizeInBytes / (1024 * 1024);
-            return sizeInMB + " MB";
-        } catch (Exception e) {
-            return "Unknown";
-        }
-    }
-
-    private String getInstallDate(PackageInfo packageInfo) {
-        try {
-            File apkFile = new File(packageInfo.applicationInfo.sourceDir);
-            long lastModified = apkFile.lastModified();
-            return new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
-                .format(new java.util.Date(lastModified));
-        } catch (Exception e) {
-            return "Unknown";
         }
     }
 }
